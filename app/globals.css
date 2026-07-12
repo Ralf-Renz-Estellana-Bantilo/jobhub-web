@@ -1,0 +1,88 @@
+@import "../design-system/tokens/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────
+ * Compatibility shim: the app previously used shadcn-style
+ * HSL variables (--background, --foreground, --primary, …).
+ * We re-declare them here so every existing `bg-background`,
+ * `text-foreground`, etc. resolves to the Meridian palette.
+ * ─────────────────────────────────────────────────────── */
+@layer base {
+    :root {
+        /* Facebook-inspired light theme mapped to shadcn tokens */
+        --background: 220 14% 96%; /* #F0F2F5  Meridian background   */
+        --foreground: 0 0% 2%; /* #050505  text-primary           */
+        --card: 0 0% 100%; /* #FFFFFF  surface                */
+        --card-foreground: 0 0% 2%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 2%;
+        --primary: 214 89% 52%; /* #1877F2  primary-500            */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 220 12% 91%; /* #E4E6EB  surface-alt            */
+        --secondary-foreground: 0 0% 2%;
+        --muted: 220 12% 91%;
+        --muted-foreground: 220 3% 41%; /* #65676B  text-secondary         */
+        --accent: 220 10% 95%; /* #F3F4F6  surface-hover          */
+        --accent-foreground: 0 0% 2%;
+        --destructive: 358 96% 58%; /* #FA383E  danger                 */
+        --destructive-foreground: 0 0% 100%;
+        --border: 216 5% 82%; /* #CED0D4                         */
+        --input: 216 5% 82%;
+        --ring: 214 89% 52%;
+        --radius: 8px; /* radius-md                       */
+    }
+
+    .dark {
+        --background: 210 4% 10%; /* #18191A                          */
+        --foreground: 210 10% 91%; /* #E4E6EB                          */
+        --card: 210 3% 15%; /* #242526                          */
+        --card-foreground: 210 10% 91%;
+        --popover: 210 3% 15%;
+        --popover-foreground: 210 10% 91%;
+        --primary: 214 89% 52%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 210 2% 23%; /* #3A3B3C                          */
+        --secondary-foreground: 210 10% 91%;
+        --muted: 210 2% 23%;
+        --muted-foreground: 210 4% 70%; /* #B0B3B8                          */
+        --accent: 210 2% 27%;
+        --accent-foreground: 210 10% 91%;
+        --destructive: 358 96% 58%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 210 2% 25%; /* #3E4042                          */
+        --input: 210 2% 25%;
+        --ring: 214 89% 52%;
+    }
+}
+
+@layer base {
+    body {
+        @apply bg-background text-foreground;
+        font-family: var(--font-sans);
+        font-feature-settings:
+            "rlig" 1,
+            "calt" 1;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer utilities {
+    .safe-area-pb {
+        padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .glass {
+        @apply border border-border/50 bg-surface/80 backdrop-blur-md;
+    }
+}

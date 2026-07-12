@@ -1,0 +1,202 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────
+// Auth.js required models
+// ─────────────────────────────────────────────
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts     Account[]
+  sessions     Session[]
+  preferences  UserPreferences?
+  bookmarks    Bookmark[]
+  hiddenJobs   HiddenJob[]
+  notifications Notification[]
+  searches     SearchHistory[]
+}
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+// ─────────────────────────────────────────────
+// Job Preferences
+// ─────────────────────────────────────────────
+model UserPreferences {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  jobTitles       Json
+  skills          Json
+  salaryMin       Int?
+  salaryMax       Int?
+  currency        String   @default("USD")
+  workSetups      Json
+  employmentTypes Json
+  shiftSchedules  Json
+  countries       Json
+  cities          Json
+  experienceLevels Json
+  industries      Json
+  excludedKeywords Json
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ─────────────────────────────────────────────
+// Jobs (cached from providers)
+// ─────────────────────────────────────────────
+model Job {
+  id             String    @id @default(cuid())
+  externalId     String
+  provider       String
+  title          String
+  company        String
+  companyLogo    String?
+  location       String
+  country        String?
+  city           String?
+  salaryMin      Int?
+  salaryMax      Int?
+  currency       String?
+  workSetup      String
+  employmentType String
+  experienceLevel String?
+  shiftSchedule  String?
+  description    String    @db.Text
+  skills         Json
+  tags           Json
+  url            String    @db.Text
+  postedDate     DateTime
+  expiresAt      DateTime?
+  isActive       Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  bookmarks  Bookmark[]
+  hiddenJobs HiddenJob[]
+
+  @@unique([externalId, provider])
+  @@index([provider])
+  @@index([workSetup])
+  @@index([postedDate])
+  @@index([salaryMin, salaryMax])
+  @@index([country, city])
+}
+
+// ─────────────────────────────────────────────
+// Bookmarks
+// ─────────────────────────────────────────────
+model Bookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  jobId     String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job  Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, jobId])
+  @@index([userId])
+}
+
+// ─────────────────────────────────────────────
+// Hidden Jobs
+// ─────────────────────────────────────────────
+model HiddenJob {
+  id        String   @id @default(cuid())
+  userId    String
+  jobId     String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job  Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, jobId])
+  @@index([userId])
+}
+
+// ─────────────────────────────────────────────
+// Notifications
+// ─────────────────────────────────────────────
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   // NEW_JOB | SALARY_UPDATE | APPLICATION_VIEWED | DIGEST
+  title     String
+  message   String   @db.Text
+  data      Json?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
+  @@index([userId, createdAt])
+}
+
+// ─────────────────────────────────────────────
+// Search History
+// ─────────────────────────────────────────────
+model SearchHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  query     String
+  filters   Json?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}

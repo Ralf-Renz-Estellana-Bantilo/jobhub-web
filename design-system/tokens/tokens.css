@@ -1,0 +1,277 @@
+/*
+ * Meridian Design System — Design Tokens
+ * Facebook/Meta-inspired, WCAG AA compliant.
+ *
+ * Colors are stored as space-separated RGB triplets so they compose with
+ * modern `rgb(var(--x) / <alpha-value>)` and Tailwind's alpha modifier.
+ *
+ * Usage:
+ *   color: rgb(var(--color-text-primary));
+ *   background: rgb(var(--color-primary-500) / 0.1);
+ */
+
+:root {
+    color-scheme: light;
+
+    /* ── Primary ─────────────────────────────────────── */
+    --color-primary-50: 231 243 255;
+    --color-primary-100: 204 229 255;
+    --color-primary-200: 153 203 255;
+    --color-primary-300: 102 177 255;
+    --color-primary-400: 51 151 255;
+    --color-primary-500: 24 119 242;
+    --color-primary-600: 22 111 229;
+    --color-primary-700: 20 93 191;
+    --color-primary-800: 17 74 153;
+    --color-primary-900: 14 56 115;
+
+    /* ── Neutral (light) ─────────────────────────────── */
+    --color-background: 240 242 245;
+    --color-surface: 255 255 255;
+    --color-surface-alt: 228 230 235;
+    --color-surface-hover: 243 244 246;
+
+    --color-border: 206 208 212;
+    --color-divider: 218 221 225;
+
+    --color-text-primary: 5 5 5;
+    --color-text-secondary: 101 103 107;
+    --color-text-disabled: 138 141 145;
+    --color-text-inverse: 255 255 255;
+
+    --color-icon: 101 103 107;
+    --color-icon-hover: 5 5 5;
+
+    /* ── Semantic ────────────────────────────────────── */
+    --color-success: 49 162 76;
+    --color-warning: 247 185 40;
+    --color-danger: 250 56 62;
+    --color-info: 24 119 242;
+
+    --color-success-bg: 225 245 231;
+    --color-warning-bg: 254 244 217;
+    --color-danger-bg: 254 226 227;
+    --color-info-bg: 231 243 255;
+
+    /* ── Overlays ────────────────────────────────────── */
+    --color-overlay-scrim: 0 0 0; /* used with alpha */
+    --color-focus-ring: 24 119 242;
+
+    /* ── Typography ──────────────────────────────────── */
+    --font-sans:
+        "Inter", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono:
+        ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono",
+        Menlo, monospace;
+
+    --text-display: 2.25rem; /* 36 */
+    --text-h1: 2rem; /* 32 */
+    --text-h2: 1.75rem; /* 28 */
+    --text-h3: 1.5rem; /* 24 */
+    --text-h4: 1.25rem; /* 20 */
+    --text-body-lg: 1.125rem; /* 18 */
+    --text-body: 1rem; /* 16 */
+    --text-small: 0.875rem; /* 14 */
+    --text-caption: 0.8125rem; /* 13 */
+
+    --leading-tight: 1.4;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.6;
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+
+    /* Tracking */
+    --tracking-tight: -0.01em;
+    --tracking-normal: 0;
+    --tracking-wide: 0.02em;
+
+    /* ── Spacing (8-point base with 4/12/20 accents) ─── */
+    --space-0: 0;
+    --space-1: 0.25rem; /* 4  */
+    --space-2: 0.5rem; /* 8  */
+    --space-3: 0.75rem; /* 12 */
+    --space-4: 1rem; /* 16 */
+    --space-5: 1.25rem; /* 20 */
+    --space-6: 1.5rem; /* 24 */
+    --space-8: 2rem; /* 32 */
+    --space-10: 2.5rem; /* 40 */
+    --space-12: 3rem; /* 48 */
+    --space-14: 3.5rem; /* 56 */
+    --space-16: 4rem; /* 64 */
+    --space-20: 5rem; /* 80 */
+    --space-24: 6rem; /* 96 */
+    --space-32: 8rem; /* 128 */
+
+    /* ── Radii ───────────────────────────────────────── */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 24px;
+    --radius-full: 9999px;
+
+    /* ── Shadows (elevation) ─────────────────────────── */
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
+    --shadow-md: 0 2px 6px rgb(0 0 0 / 0.12);
+    --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.18);
+    --shadow-modal: 0 16px 40px rgb(0 0 0 / 0.25);
+    --shadow-focus: 0 0 0 3px rgb(var(--color-focus-ring) / 0.35);
+    --shadow-none: 0 0 #0000;
+
+    /* ── Motion ──────────────────────────────────────── */
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --duration-slow: 350ms;
+
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* ── Layout ──────────────────────────────────────── */
+    --container-sm: 640px;
+    --container-md: 768px;
+    --container-lg: 1024px;
+    --container-xl: 1280px;
+    --container-2xl: 1440px;
+
+    --sidebar-width: 280px;
+    --sidebar-collapsed: 72px;
+    --right-panel-width: 320px;
+    --navbar-height: 56px;
+    --bottom-nav-height: 56px;
+
+    /* ── Z-index ─────────────────────────────────────── */
+    --z-base: 1;
+    --z-sticky: 20;
+    --z-navbar: 30;
+    --z-drawer: 40;
+    --z-modal: 50;
+    --z-popover: 60;
+    --z-toast: 70;
+    --z-tooltip: 80;
+}
+
+/* ─────────────────────────────────────────────────────
+ * Dark mode
+ * Applied via `class="dark"` on <html>, or the system
+ * `@media (prefers-color-scheme: dark)` block below.
+ * ───────────────────────────────────────────────────── */
+.dark {
+    color-scheme: dark;
+
+    --color-background: 24 25 26;
+    --color-surface: 36 37 38;
+    --color-surface-alt: 58 59 60;
+    --color-surface-hover: 44 45 46;
+
+    --color-border: 62 64 66;
+    --color-divider: 58 59 60;
+
+    --color-text-primary: 228 230 235;
+    --color-text-secondary: 176 179 184;
+    --color-text-disabled: 115 118 122;
+    --color-text-inverse: 5 5 5;
+
+    --color-icon: 176 179 184;
+    --color-icon-hover: 228 230 235;
+
+    /* Slightly desaturate semantic bg fills for dark mode */
+    --color-success-bg: 38 74 49;
+    --color-warning-bg: 74 57 20;
+    --color-danger-bg: 82 30 33;
+    --color-info-bg: 20 50 92;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+    --shadow-md: 0 2px 6px rgb(0 0 0 / 0.45);
+    --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.55);
+    --shadow-modal: 0 16px 40px rgb(0 0 0 / 0.65);
+}
+
+/* Respect OS preference if no explicit `.dark` class */
+@media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+        color-scheme: dark;
+
+        --color-background: 24 25 26;
+        --color-surface: 36 37 38;
+        --color-surface-alt: 58 59 60;
+        --color-surface-hover: 44 45 46;
+
+        --color-border: 62 64 66;
+        --color-divider: 58 59 60;
+
+        --color-text-primary: 228 230 235;
+        --color-text-secondary: 176 179 184;
+        --color-text-disabled: 115 118 122;
+        --color-text-inverse: 5 5 5;
+
+        --color-icon: 176 179 184;
+        --color-icon-hover: 228 230 235;
+
+        --color-success-bg: 38 74 49;
+        --color-warning-bg: 74 57 20;
+        --color-danger-bg: 82 30 33;
+        --color-info-bg: 20 50 92;
+    }
+}
+
+/* ─────────────────────────────────────────────────────
+ * Motion — reduced-motion opt-out
+ * ───────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-fast: 1ms;
+        --duration-normal: 1ms;
+        --duration-slow: 1ms;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ─────────────────────────────────────────────────────
+ * Base element defaults
+ * ───────────────────────────────────────────────────── */
+html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-text-primary));
+    font-size: var(--text-body);
+    line-height: var(--leading-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Focus ring — high-contrast, respects reduced motion */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+    border-radius: var(--radius-sm);
+}
+
+::selection {
+    background: rgb(var(--color-primary-500) / 0.25);
+    color: rgb(var(--color-text-primary));
+}

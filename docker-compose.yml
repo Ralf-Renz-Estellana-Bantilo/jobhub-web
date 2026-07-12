@@ -1,0 +1,59 @@
+version: "3.9"
+
+services:
+    app:
+        build: .
+        ports:
+            - "2026:2026"
+        environment:
+            DATABASE_URL: mysql://root:root@db:3306/jobhub
+            AUTH_SECRET: ${AUTH_SECRET:-dev-secret-change-me}
+            AUTH_TRUST_HOST: "true"
+            NEXT_PUBLIC_APP_URL: http://localhost:2026
+        depends_on:
+            db:
+                condition: service_healthy
+        restart: unless-stopped
+
+    db:
+        image: mysql:8
+        environment:
+            MYSQL_ROOT_PASSWORD: root
+            MYSQL_DATABASE: jobhub
+        command: --default-authentication-plugin=caching_sha2_password
+        volumes:
+            - mysql_data:/var/lib/mysql
+        healthcheck:
+            test:
+                [
+                    "CMD",
+                    "mysqladmin",
+                    "ping",
+                    "-h",
+                    "localhost",
+                    "-uroot",
+                    "-proot",
+                ]
+            interval: 5s
+            timeout: 5s
+            retries: 10
+        ports:
+            - "3306:3306"
+
+    prisma-studio:
+        image: node:20-alpine
+        working_dir: /app
+        volumes:
+            - .:/app
+        command: npx prisma studio
+        environment:
+            DATABASE_URL: mysql://root:root@db:3306/jobhub
+        ports:
+            - "5555:5555"
+        depends_on:
+            - db
+        profiles:
+            - dev
+
+volumes:
+    mysql_data:
